@@ -26,56 +26,73 @@ public class JavaFXDemo extends Application{
     public static void main(String[] args) {
        launch(args);
     }
-
+    
     @Override
     public void start(Stage primaryStage) {
        GridPane grid = new GridPane();
        grid.setPadding(new Insets(10, 10, 10, 10));
-       Label days = new Label("days on trip: ");
+       Label dayslbl = new Label("days on trip: ");
        TextField daysBox = new TextField();
-       grid.add(days, 0, 0);
+       grid.add(dayslbl, 0, 0);
        grid.add(daysBox, 1, 0);
        
        
-       Label airfare = new Label("ammount of airfare: ");
+       Label airfarelbl = new Label("ammount of airfare: ");
        TextField airfareBox = new TextField();
-       grid.add(airfare, 0, 1);
+       grid.add(airfarelbl, 0, 1);
        grid.add(airfareBox, 1, 1);
        
        
-       Label car = new Label("car rental fees: ");
+       Label carlbl = new Label("car rental fees: ");
        TextField carBox = new TextField();
-       grid.add(car, 0, 2);
+       grid.add(carlbl, 0, 2);
        grid.add(carBox, 1, 2);
        
-       Label miles = new Label("miles driven: ");
+       Label mileslbl = new Label("miles driven: ");
        TextField milesBox = new TextField();
-       grid.add(miles, 0, 3);
+       grid.add(mileslbl, 0, 3);
        grid.add(milesBox, 1, 3);
        
-       Label parking = new Label("parking fees: ");
+       Label parkinglbl = new Label("parking fees: ");
        TextField parkingBox = new TextField();
-       grid.add(parking, 0, 4);
+       grid.add(parkinglbl, 0, 4);
        grid.add(parkingBox, 1, 4);
        
-       Label taxi = new Label("taxi charges: ");
+       Label taxilbl = new Label("taxi charges: ");
        TextField taxiBox = new TextField();
-       grid.add(taxi, 0, 5);
+       grid.add(taxilbl, 0, 5);
        grid.add(taxiBox, 1, 5);
         
-       Label registration = new Label("registration fees");
+       Label registrationlbl = new Label("registration fees");
        TextField registrationBox = new TextField();
-       grid.add(registration, 0, 6);
+       grid.add(registrationlbl, 0, 6);
        grid.add(registrationBox, 1, 6);
        
-       Label lodging = new Label("lodging charges per night: ");
+       Label lodginglbl = new Label("lodging charges per night: ");
        TextField lodgingBox = new TextField();
-       grid.add(lodging, 0, 7);
+       grid.add(lodginglbl, 0, 7);
        grid.add(lodgingBox, 1, 7);
+       
+       Label totalExpenseslbl = new Label("");
+       grid.add(totalExpenseslbl, 2, 0);
        
        Button btn = new Button("Calculate");
        grid.add(btn, 1, 8);
        
+       btn.setOnAction(e -> {
+           int days = Integer.parseInt(daysBox.getText());
+       double airfare = Double.parseDouble(airfareBox.getText());
+       double car = Double.parseDouble(carBox.getText());
+       double miles = Double.parseDouble(milesBox.getText());
+       double taxi = Double.parseDouble(taxiBox.getText());
+       double registration = Double.parseDouble(registrationBox.getText());
+       double lodging = Double.parseDouble(lodgingBox.getText());
+       
+       double totalExpense = airfare + car + taxi + registration + (lodging * days) + (37 * days);
+       
+       totalExpenseslbl.setText("total expenses: " + totalExpense + "$");
+       
+       });
         Scene scene = new Scene(grid, 600, 300);
         scene.getStylesheets().add("demo1.css");
         
