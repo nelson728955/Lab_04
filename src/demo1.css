@@ -1,0 +1,13 @@
+.root {
+ -fx-font-family: serif;
+}
+.my-button {
+ -fx-background-color: orange;
+ -fx-font-size: 18px;
+}
+#mainButton {
+-fx-background-color: green;
+-fx-font-family: cursive;
+-fx-font-size: 14pt;
+-fx-font-style: italic;
+}
